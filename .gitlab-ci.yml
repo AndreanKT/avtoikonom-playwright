@@ -1,0 +1,73 @@
+stages:
+  - install
+  - test
+  - report
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .cache/pip
+
+# ──────────────────────────────────────────────────────────
+# Stage: install
+# ──────────────────────────────────────────────────────────
+install_dependencies:
+  stage: install
+  script:
+    - pip install -r requirements.txt
+    - playwright install chromium --with-deps
+
+# ──────────────────────────────────────────────────────────
+# Stage: test
+# ──────────────────────────────────────────────────────────
+test_all:
+  stage: test
+  needs: [install_dependencies]
+  script:
+    - pytest
+  only:
+    - develop
+  artifacts:
+    expire_in: 30 days
+    when: always
+    paths:
+      - reports/report.html
+      - reports/junit.xml
+      - reports/screenshots/
+      - reports/logs/
+    reports:
+      junit: reports/junit.xml
+
+test_smoke:
+  stage: test
+  needs: [install_dependencies]
+  script:
+    - pytest -m smoke
+  only:
+    - main
+  artifacts:
+    expire_in: 30 days
+    when: always
+    paths:
+      - reports/report.html
+      - reports/junit.xml
+      - reports/screenshots/
+      - reports/logs/
+    reports:
+      junit: reports/junit.xml
+
+# ──────────────────────────────────────────────────────────
+# Stage: report
+# ──────────────────────────────────────────────────────────
+report_summary:
+  stage: report
+  when: always
+  script:
+    - |
+      echo "=== Test report artifacts ==="
+      [ -f reports/report.html ] && echo "HTML report: reports/report.html" || echo "No HTML report"
+      [ -f reports/junit.xml ]   && echo "JUnit XML:   reports/junit.xml"   || echo "No JUnit XML"
+      echo "Artifacts expire in 30 days."

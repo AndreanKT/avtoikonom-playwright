@@ -1,0 +1,7 @@
+playwright==1.50.0
+pytest==8.3.5
+pytest-playwright==0.6.2
+pytest-html==4.1.1
+pytest-rerunfailures==14.0
+python-dotenv==1.0.1
+pydantic==2.10.6

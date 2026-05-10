@@ -1,0 +1,88 @@
+2026-05-09T19:24:39 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:24:56 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:25:13 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:25:29 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:25:46 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:26:03 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:26:19 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:26:36 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:26:53 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:27:08 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:27:25 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:27:42 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:27:57 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test â€” direct URL /partners/0/edit
+2026-05-09T19:27:59 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:28:01 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:28:04 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:36:53 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:37:09 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:37:26 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:37:42 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:37:59 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:38:16 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:38:31 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:38:48 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:39:05 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:39:21 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:39:38 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:39:54 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:40:10 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test â€” direct URL /partners/0/edit
+2026-05-09T19:40:11 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:40:14 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:40:16 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:48:18 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:48:35 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:48:52 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T19:49:08 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:49:25 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:49:42 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T19:49:58 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:50:14 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:50:31 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T19:50:47 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:51:04 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:51:21 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T19:51:36 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test â€” direct URL /partners/0/edit
+2026-05-09T19:51:37 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:51:40 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T19:51:42 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T20:09:18 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T20:09:35 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T20:09:52 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T20:10:08 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T20:10:24 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T20:10:41 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T20:10:57 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T20:11:14 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T20:11:30 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T20:11:46 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T20:12:03 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T20:12:20 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T20:12:35 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test â€” direct URL /partners/0/edit
+2026-05-09T20:12:36 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T20:12:38 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T20:12:41 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T23:11:26 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T23:11:43 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T23:11:58 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T23:12:13 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T23:12:28 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test â€” direct URL /partners/0/edit
+2026-05-09T23:12:30 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T23:16:00 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T23:16:04 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T23:16:22 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T23:16:37 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T23:16:52 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test — direct URL /partners/0/edit
+2026-05-09T23:16:55 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T23:16:55 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T23:16:59 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T23:17:17 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T23:17:32 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T23:17:48 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test — direct URL /partners/0/edit
+2026-05-09T23:17:49 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check
+2026-05-09T23:21:24 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field
+2026-05-09T23:21:28 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field
+2026-05-09T23:21:31 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field
+2026-05-09T23:21:35 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field
+2026-05-09T23:21:38 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test — direct URL /partners/0/edit
+2026-05-09T23:21:39 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check

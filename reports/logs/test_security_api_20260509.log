@@ -1,0 +1,124 @@
+2026-05-09T19:23:37 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:23:38 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:23:39 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:23:39 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:23:40 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:23:41 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:23:41 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:23:42 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:23:43 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:23:44 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:23:45 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:23:46 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:23:46 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:23:47 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:23:48 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:23:48 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:23:49 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:23:50 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:23:50 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:23:51 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:23:52 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:23:52 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:23:53 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:23:54 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:35:51 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:35:52 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:35:53 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:35:53 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:35:54 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:35:55 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:35:55 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:35:57 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:35:58 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:35:58 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:35:59 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:36:00 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:36:00 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:36:01 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:36:02 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:36:02 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:36:03 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:36:04 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:36:04 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:36:05 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:36:06 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:36:06 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:36:07 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:36:08 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:47:16 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:47:17 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:47:18 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T19:47:19 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:47:20 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:47:21 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T19:47:21 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:47:22 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:47:23 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T19:47:23 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:47:24 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:47:25 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T19:47:25 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:47:26 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:47:27 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T19:47:27 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:47:28 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:47:29 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T19:47:29 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:47:30 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:47:31 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T19:47:32 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:47:33 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T19:47:34 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T20:08:22 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T20:08:23 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T20:08:24 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T20:08:24 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T20:08:25 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T20:08:26 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T20:08:27 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T20:08:28 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T20:08:29 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T20:08:29 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T20:08:30 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T20:08:31 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T20:08:31 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T20:08:32 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T20:08:33 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T20:08:33 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T20:08:34 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T20:08:35 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T20:08:35 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T20:08:35 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T23:11:02 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T23:11:03 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T23:15:37 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T23:15:38 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T23:16:19 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T23:16:20 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T23:16:21 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override
+2026-05-09T23:21:01 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-004: no credentials
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-007: mass assignment — privileged fields
+2026-05-09T23:21:02 | INFO     | test_security_api | TC-SEC-API-008: mass assignment — id field override

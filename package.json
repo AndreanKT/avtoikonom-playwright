@@ -1,0 +1,13 @@
+{
+  "name": "avtoikonom",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "cypress run --browser chrome",
+  "test:headed": "cypress run --browser chrome --headed",
+  "test:open": "cypress open"
+}
+  },
+  "private": true
+}

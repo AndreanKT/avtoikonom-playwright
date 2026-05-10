@@ -1,0 +1,31 @@
+2026-05-10T08:43:03 | INFO     | test_partners_edge | TC-EDGE-001: name length=255
+2026-05-10T08:43:18 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-084318-aqtxdc
+2026-05-10T08:43:33 | INFO     | test_partners_edge | TC-EDGE-003: name=Кирилица Партньор 20260510-084333-n0p896
+2026-05-10T08:43:49 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154
+2026-05-10T08:44:04 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars
+2026-05-10T08:44:19 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño
+2026-05-10T08:53:02 | INFO     | test_partners_edge | TC-EDGE-001: name length=255
+2026-05-10T08:53:17 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-085317-39hkph
+2026-05-10T08:53:32 | INFO     | test_partners_edge | TC-EDGE-003: name=Кирилица Партньор 20260510-085332-3f8bm2
+2026-05-10T08:53:47 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154
+2026-05-10T08:54:03 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars
+2026-05-10T08:54:18 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño
+2026-05-10T08:59:06 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño
+2026-05-10T08:59:20 | INFO     | test_partners_edge | TC-EDGE-001: name length=255
+2026-05-10T08:59:24 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-085924-47ffbb
+2026-05-10T08:59:28 | INFO     | test_partners_edge | TC-EDGE-003: name=Кирилица Партньор 20260510-085928-p0f9mx
+2026-05-10T08:59:31 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154
+2026-05-10T08:59:35 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars
+2026-05-10T08:59:38 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño
+2026-05-10T09:04:38 | INFO     | test_partners_edge | TC-EDGE-001: name length=255
+2026-05-10T09:04:56 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-090456-b183tc
+2026-05-10T09:05:15 | INFO     | test_partners_edge | TC-EDGE-003: name=Кирилица Партньор 20260510-090515-8szjlc
+2026-05-10T09:05:34 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154
+2026-05-10T09:05:53 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars
+2026-05-10T09:06:12 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño
+2026-05-10T09:15:27 | INFO     | test_partners_edge | TC-EDGE-001: name length=255
+2026-05-10T09:15:32 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-091532-rzqhwt
+2026-05-10T09:15:37 | INFO     | test_partners_edge | TC-EDGE-003: name=Кирилица Партньор 20260510-091537-rfjlcg
+2026-05-10T09:15:41 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154
+2026-05-10T09:15:47 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars
+2026-05-10T09:15:51 | INFO     | test_partners_edge | TC-EDGE-006: contact name=Иван Петров-Roño

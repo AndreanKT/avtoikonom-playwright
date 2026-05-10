@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/Users/andre/PycharmProjects/**)",
+      "Bash(pip install *)",
+      "PowerShell(pip install *)",
+      "PowerShell(Get-ChildItem -Recurse \"C:\\\\Users\\\\andre\\\\PycharmProjects\\\\avtoikonom\\\\tests\" | Where-Object { $_.Extension -eq \".py\" } | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Users\\\\andre\\\\PycharmProjects\\\\avtoikonom\\\\\", \"\"\\) })",
+      "PowerShell(Get-ChildItem -Recurse \"C:\\\\Users\\\\andre\\\\PycharmProjects\\\\avtoikonom\" | Where-Object { !$_.PSIsContainer -and $_.FullName -notmatch '\\(__pycache__|\\\\.idea|\\\\.pytest_cache|\\\\.pyc\\)' } | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\Users\\\\andre\\\\PycharmProjects\\\\avtoikonom\\\\\", \"\"\\) } | Sort-Object)",
+      "PowerShell(New-Item *)",
+      "Bash(python -m pytest --collect-only -q)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/ -v --tb=short --no-header -q)",
+      "Bash(python -m pytest tests/ --tb=short -q)",
+      "Bash(Get-Content \"C:\\\\Users\\\\andre\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-andre-PycharmProjects-avtoikonom\\\\83d9243d-6564-40d6-9503-0ec35add1c36\\\\tasks\\\\boxax10r0.output\")",
+      "Bash(Select-String -Pattern \"FAILED|ERROR|PASSED|passed|failed|error|short test|=====\")",
+      "Bash(Select-Object -Last 60)",
+      "Bash(python -m pytest tests/api/test_api.py tests/cross/test_cross_api_ui.py -v --tb=short -q)",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

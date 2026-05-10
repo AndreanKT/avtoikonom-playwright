@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title id="head-title">report.html</title>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
+  </head>
+  <body>
+    <h1 id="title">report.html</h1>
+    <p>Report generated on 10-May-2026 at 09:17:00 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+        v4.2.0</p>
+    <div id="environment-header">
+      <h2>Environment</h2>
+    </div>
+    <table id="environment"></table>
+    <!-- TEMPLATES -->
+      <template id="template_environment_row">
+      <tr>
+        <td></td>
+        <td></td>
+      </tr>
+    </template>
+    <template id="template_results-table__body--empty">
+      <tbody class="results-table-row">
+        <tr id="not-found-message">
+          <td colspan="4">No results found. Check the filters.</td>
+        </tr>
+      </tbody>
+    </template>
+    <template id="template_results-table__tbody">
+      <tbody class="results-table-row">
+        <tr class="collapsible">
+        </tr>
+        <tr class="extras-row">
+          <td class="extra" colspan="4">
+            <div class="extraHTML"></div>
+            <div class="media">
+              <div class="media-container">
+                  <div class="media-container__nav--left">&lt;</div>
+                  <div class="media-container__viewport">
+                    <img src="" />
+                    <video controls>
+                      <source src="" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="media-container__nav--right">&gt;</div>
+                </div>
+                <div class="media__name"></div>
+                <div class="media__counter"></div>
+            </div>
+            <div class="logwrapper">
+              <div class="logexpander"></div>
+              <div class="log"></div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </template>
+    <!-- END TEMPLATES -->
+    <div class="summary">
+      <div class="summary__data">
+        <h2>Summary</h2>
+        <div class="additional-summary prefix">
+        </div>
+        <p class="run-count">61 tests took 00:02:42.</p>
+        <p class="filter">(Un)check the boxes to filter the results.</p>
+        <div class="summary__reload">
+          <div class="summary__reload__button hidden" onclick="location.reload()">
+            <div>There are still tests running. <br />Reload this page to get the latest results!</div>
+          </div>
+        </div>
+        <div class="summary__spacer"></div>
+        <div class="controls">
+          <div class="filters">
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="failed" disabled>
+            <span class="failed">0 Failed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="passed" >
+            <span class="passed">55 Passed,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="skipped" >
+            <span class="skipped">1 Skipped,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xfailed" >
+            <span class="xfailed">6 Expected failures,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="xpassed" disabled>
+            <span class="xpassed">0 Unexpected passes,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="error" disabled>
+            <span class="error">0 Errors,</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="rerun" disabled>
+            <span class="rerun">0 Reruns</span>
+            <input checked="true" class="filter" name="filter_checkbox" type="checkbox" data-test-result="retried" disabled>
+            <span class="retried">0 Retried,</span>
+          </div>
+          <div class="collapse">
+            <button id="show_all_details">Show all details</button>&nbsp;/&nbsp;<button id="hide_all_details">Hide all details</button>
+          </div>
+        </div>
+      </div>
+      <div class="additional-summary summary">
+      </div>
+      <div class="additional-summary postfix">
+      </div>
+    </div>
+    <table id="results-table">
+      <thead id="results-table-head">
+        <tr>
+          <th class="sortable" data-column-type="result">Result</th>
+          <th class="sortable" data-column-type="testId">Test</th>
+          <th class="sortable" data-column-type="duration">Duration</th>
+          <th>Links</th>
+        </tr>
+      </thead>
+    </table>
+  <footer>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.12.4&#34;, &#34;Platform&#34;: &#34;Windows-11-10.0.22631-SP0&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;9.0.2&#34;, &#34;pluggy&#34;: &#34;1.6.0&#34;}, &#34;Plugins&#34;: {&#34;anyio&#34;: &#34;4.12.1&#34;, &#34;asyncio&#34;: &#34;1.3.0&#34;, &#34;base-url&#34;: &#34;2.1.0&#34;, &#34;html&#34;: &#34;4.2.0&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;, &#34;playwright&#34;: &#34;0.7.2&#34;, &#34;rerunfailures&#34;: &#34;14.0&#34;, &#34;xdist&#34;: &#34;3.8.0&#34;}, &#34;Base URL&#34;: &#34;&#34;}, &#34;tests&#34;: {&#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_001_partner_list_matches_schema[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_001_partner_list_matches_schema[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPISchemaValidation::test_api_001_partner_list_matches_schema[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation\n\n&#34;}], &#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_002_partner_detail_matches_schema[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_002_partner_detail_matches_schema[chromium]&#34;, &#34;duration&#34;: &#34;155 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPISchemaValidation::test_api_002_partner_detail_matches_schema[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;155 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation\n\n&#34;}], &#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_003_response_time_within_threshold[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPISchemaValidation::test_api_003_response_time_within_threshold[chromium]&#34;, &#34;duration&#34;: &#34;115 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPISchemaValidation::test_api_003_response_time_within_threshold[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;115 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)\n2026-05-10T09:14:23 | INFO     | test_api | Response time: 109ms\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)\n2026-05-10T09:14:23 | INFO     | test_api | Response time: 109ms\n\n&#34;}], &#34;tests/api/test_api.py::TestAPISecurityPayloads::test_api_004_sql_injection_in_create_payload[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPISecurityPayloads::test_api_004_sql_injection_in_create_payload[chromium]&#34;, &#34;duration&#34;: &#34;62 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPISecurityPayloads::test_api_004_sql_injection_in_create_payload[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;62 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-004: SQL injection in partner create payload\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:23 | INFO     | test_api | TC-API-004: SQL injection in partner create payload\n\n&#34;}], &#34;tests/api/test_api.py::TestAPISecurityPayloads::test_api_005_malformed_json_payload_handled_gracefully[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPISecurityPayloads::test_api_005_malformed_json_payload_handled_gracefully[chromium]&#34;, &#34;duration&#34;: &#34;45 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPISecurityPayloads::test_api_005_malformed_json_payload_handled_gracefully[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;45 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-005: malformed JSON payload\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-005: malformed JSON payload\n\n&#34;}], &#34;tests/api/test_api.py::TestAPIGracefulErrors::test_api_006_invalid_partner_id_returns_404[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPIGracefulErrors::test_api_006_invalid_partner_id_returns_404[chromium]&#34;, &#34;duration&#34;: &#34;97 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPIGracefulErrors::test_api_006_invalid_partner_id_returns_404[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;97 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)\n\n&#34;}], &#34;tests/api/test_api.py::TestAPIGracefulErrors::test_api_007_session_expiry_returns_401[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/api/test_api.py::TestAPIGracefulErrors::test_api_007_session_expiry_returns_401[chromium]&#34;, &#34;duration&#34;: &#34;151 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/api/test_api.py::TestAPIGracefulErrors::test_api_007_session_expiry_returns_401[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;151 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-007: expired session handling\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:24 | INFO     | test_api | TC-API-007: expired session handling\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_001_partner_created_via_ui_visible_in_api_list[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_001_partner_created_via_ui_visible_in_api_list[chromium]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_001_partner_created_via_ui_visible_in_api_list[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:25 | INFO     | test_cross_api_ui | TC-CROSS-001: creating &amp;#x27;Cross UI\u2192API 20260510-091425-2lwmr7&amp;#x27; via UI\n2026-05-10T09:14:29 | INFO     | test_cross_api_ui | TC-CROSS-001: verifying via API\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:25 | INFO     | test_cross_api_ui | TC-CROSS-001: creating &amp;#x27;Cross UI\u2192API 20260510-091425-2lwmr7&amp;#x27; via UI\n2026-05-10T09:14:29 | INFO     | test_cross_api_ui | TC-CROSS-001: verifying via API\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_002_api_total_not_less_than_ui_visible_rows[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_002_api_total_not_less_than_ui_visible_rows[chromium]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_002_api_total_not_less_than_ui_visible_rows[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | API total=172, UI visible rows=11\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | API total=172, UI visible rows=11\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_003_same_session_valid_for_ui_and_api[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_003_same_session_valid_for_ui_and_api[chromium]&#34;, &#34;duration&#34;: &#34;00:00:01&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_003_same_session_valid_for_ui_and_api[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:01&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:31 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_004_ui_validation_rejects_what_api_also_rejects[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_004_ui_validation_rejects_what_api_also_rejects[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_004_ui_validation_rejects_what_api_also_rejects[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:34 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:34 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_005_api_response_schema_matches_pydantic_model[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_005_api_response_schema_matches_pydantic_model[chromium]&#34;, &#34;duration&#34;: &#34;93 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_005_api_response_schema_matches_pydantic_model[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;93 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:37 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:37 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check\n\n&#34;}], &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_006_api_partner_name_visible_in_ui_table[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_006_api_partner_name_visible_in_ui_table[chromium]&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/cross/test_cross_api_ui.py::TestCrossApiUI::test_cross_006_api_partner_name_visible_in_ui_table[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table\n\n&#34;}], &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_001_sql_union_in_name_payload[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_001_sql_union_in_name_payload[chromium]&#34;, &#34;duration&#34;: &#34;54 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_001_sql_union_in_name_payload[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;54 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-001: SQL UNION injection in name\n\n&#34;}], &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_002_sql_stacked_queries_in_name[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_002_sql_stacked_queries_in_name[chromium]&#34;, &#34;duration&#34;: &#34;59 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_002_sql_stacked_queries_in_name[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;59 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-002: SQL stacked queries in name\n\n&#34;}], &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_003_sql_injection_in_phone_field[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_003_sql_injection_in_phone_field[chromium]&#34;, &#34;duration&#34;: &#34;57 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestSQLInjectionAPI::test_sec_api_003_sql_injection_in_phone_field[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;57 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-003: SQL injection in phone field\n\n&#34;}], &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_004_no_credentials_returns_401[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_004_no_credentials_returns_401[chromium]&#34;, &#34;duration&#34;: &#34;59 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_004_no_credentials_returns_401[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;59 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-004: no credentials\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-004: no credentials\n\n&#34;}], &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_005_forged_bearer_token_rejected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_005_forged_bearer_token_rejected[chromium]&#34;, &#34;duration&#34;: &#34;55 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_005_forged_bearer_token_rejected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;55 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-005: forged bearer token (alg=none)\n\n&#34;}], &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_006_empty_bearer_token_rejected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_006_empty_bearer_token_rejected[chromium]&#34;, &#34;duration&#34;: &#34;57 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestAuthBypass::test_sec_api_006_empty_bearer_token_rejected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;57 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-006: empty bearer token\n\n&#34;}], &#34;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_007_privileged_fields_not_reflected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_007_privileged_fields_not_reflected[chromium]&#34;, &#34;duration&#34;: &#34;50 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_007_privileged_fields_not_reflected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;50 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-007: mass assignment \u2014 privileged fields\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:38 | INFO     | test_security_api | TC-SEC-API-007: mass assignment \u2014 privileged fields\n\n&#34;}], &#34;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_008_client_supplied_id_ignored[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_008_client_supplied_id_ignored[chromium]&#34;, &#34;duration&#34;: &#34;53 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_api.py::TestMassAssignment::test_sec_api_008_client_supplied_id_ignored[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;53 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:39 | INFO     | test_security_api | TC-SEC-API-008: mass assignment \u2014 id field override\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:39 | INFO     | test_security_api | TC-SEC-API-008: mass assignment \u2014 id field override\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_001_unauthenticated_access_redirects_to_login[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_001_unauthenticated_access_redirects_to_login[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_001_unauthenticated_access_redirects_to_login[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:39 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:39 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_002_invalid_bearer_token_rejected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_002_invalid_bearer_token_rejected[chromium]&#34;, &#34;duration&#34;: &#34;59 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_002_invalid_bearer_token_rejected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;59 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_003_brute_force_lockout_after_repeated_failures[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_003_brute_force_lockout_after_repeated_failures[chromium]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestBrokenAuth::test_sec_hdr_003_brute_force_lockout_after_repeated_failures[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_headers.py:98: in test_sec_hdr_003_brute_force_lockout_after_repeated_failures\n    assert rate_limited or captcha_visible, (\nE   AssertionError: No brute-force protection detected after 6 failed logins. Last POST status: 400\nE   assert (False or False)\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)\n2026-05-10T09:14:44 | DEBUG    | test_security_headers | Brute-force attempt 1\n2026-05-10T09:14:45 | DEBUG    | test_security_headers | Brute-force attempt 2\n2026-05-10T09:14:46 | DEBUG    | test_security_headers | Brute-force attempt 3\n2026-05-10T09:14:46 | DEBUG    | test_security_headers | Brute-force attempt 4\n2026-05-10T09:14:47 | DEBUG    | test_security_headers | Brute-force attempt 5\n2026-05-10T09:14:47 | DEBUG    | test_security_headers | Brute-force attempt 6\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_004_x_frame_options_on_login[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_004_x_frame_options_on_login[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_004_x_frame_options_on_login[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_headers.py:119: in test_sec_hdr_004_x_frame_options_on_login\n    assert has_protection, (\nE   AssertionError: Clickjacking protection missing on /login. X-Frame-Options=&amp;#x27;&amp;#x27;, CSP snippet=&amp;#x27;&amp;#x27;\nE   assert False\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:48 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:48 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_005_hsts_header_present[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_005_hsts_header_present[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_005_hsts_header_present[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_headers.py:133: in test_sec_hdr_005_hsts_header_present\n    assert hsts, &amp;quot;Strict-Transport-Security header missing on /login response&amp;quot;\nE   AssertionError: Strict-Transport-Security header missing on /login response\nE   assert &amp;#x27;&amp;#x27;\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:51 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:51 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_006_x_content_type_options_nosniff[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_006_x_content_type_options_nosniff[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSecurityHeaders::test_sec_hdr_006_x_content_type_options_nosniff[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_headers.py:147: in test_sec_hdr_006_x_content_type_options_nosniff\n    assert xcto.lower() == &amp;quot;nosniff&amp;quot;, (\nE   AssertionError: Expected X-Content-Type-Options: nosniff, got: &amp;#x27;&amp;#x27;\nE   assert &amp;#x27;&amp;#x27; == &amp;#x27;nosniff&amp;#x27;\nE     \nE     - nosniff\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:55 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:55 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_001_session_cookie_has_httponly[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_001_session_cookie_has_httponly[chromium]&#34;, &#34;duration&#34;: &#34;6 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_001_session_cookie_has_httponly[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;6 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_headers.py:172: in test_sec_cookie_001_session_cookie_has_httponly\n    assert cookie.get(&amp;quot;httpOnly&amp;quot;), (\nE   AssertionError: Cookie &amp;#x27;__stripe_sid&amp;#x27; lacks HttpOnly \u2014 accessible via JavaScript\nE   assert False\nE    +  where False = &amp;lt;built-in method get of dict object at 0x000002AA75E000C0&amp;gt;(&amp;#x27;httpOnly&amp;#x27;)\nE    +    where &amp;lt;built-in method get of dict object at 0x000002AA75E000C0&amp;gt; = {&amp;#x27;name&amp;#x27;: &amp;#x27;__stripe_sid&amp;#x27;, &amp;#x27;value&amp;#x27;: &amp;#x27;8cc6a2e1-9cd5-4f4c-a960-91255cab7b09cdf7c6&amp;#x27;, &amp;#x27;domain&amp;#x27;: &amp;#x27;.dev.admin.avtoikonom.com&amp;#x27;, &amp;#x27;path&amp;#x27;: &amp;#x27;/&amp;#x27;, &amp;#x27;expires&amp;#x27;: 1778395479, &amp;#x27;httpOnly&amp;#x27;: False, &amp;#x27;secure&amp;#x27;: True, &amp;#x27;sameSite&amp;#x27;: &amp;#x27;Strict&amp;#x27;}.get\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_002_session_cookie_has_secure_flag[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_002_session_cookie_has_secure_flag[chromium]&#34;, &#34;duration&#34;: &#34;7 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_002_session_cookie_has_secure_flag[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;7 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_003_session_cookie_has_samesite[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_003_session_cookie_has_samesite[chromium]&#34;, &#34;duration&#34;: &#34;5 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_003_session_cookie_has_samesite[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;5 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute\n\n&#34;}], &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_004_httponly_cookies_not_in_js[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Skipped&#34;, &#34;testId&#34;: &#34;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_004_httponly_cookies_not_in_js[chromium]&#34;, &#34;duration&#34;: &#34;6 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Skipped&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_headers.py::TestSessionCookies::test_sec_cookie_004_httponly_cookies_not_in_js[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;6 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;(&amp;#x27;C:\\\\Users\\\\andre\\\\PycharmProjects\\\\avtoikonom\\\\tests\\\\security\\\\test_security_headers.py&amp;#x27;, 212, &amp;#x27;Skipped: No HttpOnly cookies found \u2014 cannot verify JS inaccessibility&amp;#x27;)\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_001_xss_script_tag_not_executed[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_001_xss_script_tag_not_executed[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_001_xss_script_tag_not_executed[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:14:59 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:14:59 | INFO     | test_security_ui | TC-SEC-UI-001: XSS script tag in name field\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_002_xss_img_onerror_not_executed[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_002_xss_img_onerror_not_executed[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestXSSPrevention::test_sec_ui_002_xss_img_onerror_not_executed[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:04 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:04 | INFO     | test_security_ui | TC-SEC-UI-002: XSS img onerror in description field\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_003_sql_drop_table_in_name[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_003_sql_drop_table_in_name[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_003_sql_drop_table_in_name[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:08 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:08 | INFO     | test_security_ui | TC-SEC-UI-003: SQL injection (DROP TABLE) in name field\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_004_sql_union_in_name[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_004_sql_union_in_name[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestSQLInjectionUI::test_sec_ui_004_sql_union_in_name[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:13 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:13 | INFO     | test_security_ui | TC-SEC-UI-004: SQL UNION injection in name field\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_005_idor_direct_partner_id_0[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_005_idor_direct_partner_id_0[chromium]&#34;, &#34;duration&#34;: &#34;00:00:01&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_005_idor_direct_partner_id_0[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:01&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:16 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test \u2014 direct URL /partners/0/edit\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:16 | INFO     | test_security_ui | TC-SEC-UI-005: IDOR test \u2014 direct URL /partners/0/edit\n\n&#34;}], &#34;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_006_clickjacking_x_frame_options_present[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;XFailed&#34;, &#34;testId&#34;: &#34;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_006_clickjacking_x_frame_options_present[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;XFailed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/security/test_security_ui.py::TestIDOR::test_sec_ui_006_clickjacking_x_frame_options_present[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;tests\\security\\test_security_ui.py:180: in test_sec_ui_006_clickjacking_x_frame_options_present\n    assert has_protection, (\nE   AssertionError: No clickjacking protection found. X-Frame-Options=&amp;#x27;&amp;#x27;, CSP=&amp;#x27;&amp;#x27;\nE   assert False\n\n----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:17 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:17 | INFO     | test_security_ui | TC-SEC-UI-006: Clickjacking protection header check\n\n&#34;}], &#34;tests/ui/test_partners.py::TestCreatePartner::test_create_partner_successfully[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners.py::TestCreatePartner::test_create_partner_successfully[chromium]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners.py::TestCreatePartner::test_create_partner_successfully[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_001_max_length_name_no_front_end_error[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_001_max_length_name_no_front_end_error[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_001_max_length_name_no_front_end_error[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:27 | INFO     | test_partners_edge | TC-EDGE-001: name length=255\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:27 | INFO     | test_partners_edge | TC-EDGE-001: name length=255\n\n&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_002_special_chars_in_name[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_002_special_chars_in_name[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_002_special_chars_in_name[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:32 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-091532-rzqhwt\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:32 | INFO     | test_partners_edge | TC-EDGE-002: name=Spec@#$% 20260510-091532-rzqhwt\n\n&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_003_cyrillic_name_roundtrip[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_003_cyrillic_name_roundtrip[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_003_cyrillic_name_roundtrip[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:37 | INFO     | test_partners_edge | TC-EDGE-003: name=\u041a\u0438\u0440\u0438\u043b\u0438\u0446\u0430 \u041f\u0430\u0440\u0442\u043d\u044c\u043e\u0440 20260510-091537-rfjlcg\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:37 | INFO     | test_partners_edge | TC-EDGE-003: name=\u041a\u0438\u0440\u0438\u043b\u0438\u0446\u0430 \u041f\u0430\u0440\u0442\u043d\u044c\u043e\u0440 20260510-091537-rfjlcg\n\n&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_004_long_description_accepted[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_004_long_description_accepted[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_004_long_description_accepted[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:41 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:41 | INFO     | test_partners_edge | TC-EDGE-004: description length=1154\n\n&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_005_phone_with_formatting_characters[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_005_phone_with_formatting_characters[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_005_phone_with_formatting_characters[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:47 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:47 | INFO     | test_partners_edge | TC-EDGE-005: phone with formatting chars\n\n&#34;}], &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_006_unicode_contact_name[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_006_unicode_contact_name[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_edge.py::TestPartnersEdge::test_edge_006_unicode_contact_name[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:51 | INFO     | test_partners_edge | TC-EDGE-006: contact name=\u0418\u0432\u0430\u043d \u041f\u0435\u0442\u0440\u043e\u0432-Ro\u00f1o\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:51 | INFO     | test_partners_edge | TC-EDGE-006: contact name=\u0418\u0432\u0430\u043d \u041f\u0435\u0442\u0440\u043e\u0432-Ro\u00f1o\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_001_create_with_all_fields[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_001_create_with_all_fields[chromium]&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_001_create_with_all_fields[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:15:56 | INFO     | test_partners_happy | TC-HAPPY-001: name=Happy All Fields 20260510-091556-kolzo2\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:15:56 | INFO     | test_partners_happy | TC-HAPPY-001: name=Happy All Fields 20260510-091556-kolzo2\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_002_create_with_single_service[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_002_create_with_single_service[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_002_create_with_single_service[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:01 | INFO     | test_partners_happy | TC-HAPPY-002: name=Happy Single Svc 20260510-091601-hpte98\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:01 | INFO     | test_partners_happy | TC-HAPPY-002: name=Happy Single Svc 20260510-091601-hpte98\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_003_create_with_multiple_services[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_003_create_with_multiple_services[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_003_create_with_multiple_services[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:06 | INFO     | test_partners_happy | TC-HAPPY-003: name=Happy Multi Svc 20260510-091606-i3x5mu\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:06 | INFO     | test_partners_happy | TC-HAPPY-003: name=Happy Multi Svc 20260510-091606-i3x5mu\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_004_create_with_contact_and_description[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_004_create_with_contact_and_description[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_004_create_with_contact_and_description[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:12 | INFO     | test_partners_happy | TC-HAPPY-004: name=Happy Contact+Desc 20260510-091612-wl9zq8\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:12 | INFO     | test_partners_happy | TC-HAPPY-004: name=Happy Contact+Desc 20260510-091612-wl9zq8\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_005_partner_name_appears_in_list_immediately[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_005_partner_name_appears_in_list_immediately[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_005_partner_name_appears_in_list_immediately[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:17 | INFO     | test_partners_happy | TC-HAPPY-005: name=Happy List Check 20260510-091617-zzn6cv\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:17 | INFO     | test_partners_happy | TC-HAPPY-005: name=Happy List Check 20260510-091617-zzn6cv\n\n&#34;}], &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_006_create_with_address_autocomplete[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_006_create_with_address_autocomplete[chromium]&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_happy.py::TestPartnersHappy::test_happy_006_create_with_address_autocomplete[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:22 | INFO     | test_partners_happy | TC-HAPPY-006: name=Happy Address 20260510-091622-mbnzqo\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:22 | INFO     | test_partners_happy | TC-HAPPY-006: name=Happy Address 20260510-091622-mbnzqo\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_001_empty_name_shows_validation[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_001_empty_name_shows_validation[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_001_empty_name_shows_validation[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:27 | INFO     | test_partners_negative | TC-NEG-001 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:27 | INFO     | test_partners_negative | TC-NEG-001 start\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_002_no_type_shows_validation[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_002_no_type_shows_validation[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_002_no_type_shows_validation[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:30 | INFO     | test_partners_negative | TC-NEG-002 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:30 | INFO     | test_partners_negative | TC-NEG-002 start\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_003_invalid_phone_shows_validation[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_003_invalid_phone_shows_validation[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_003_invalid_phone_shows_validation[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:34 | INFO     | test_partners_negative | TC-NEG-003 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:34 | INFO     | test_partners_negative | TC-NEG-003 start\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_004_single_char_name_rejected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_004_single_char_name_rejected[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_004_single_char_name_rejected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:38 | INFO     | test_partners_negative | TC-NEG-004 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:38 | INFO     | test_partners_negative | TC-NEG-004 start\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_005_no_services_shows_validation[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_005_no_services_shows_validation[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_005_no_services_shows_validation[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:42 | INFO     | test_partners_negative | TC-NEG-005 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:42 | INFO     | test_partners_negative | TC-NEG-005 start\n\n&#34;}], &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_006_whitespace_only_name_rejected[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_006_whitespace_only_name_rejected[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_partners_negative.py::TestPartnersNegative::test_neg_006_whitespace_only_name_rejected[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:46 | INFO     | test_partners_negative | TC-NEG-006 start\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:46 | INFO     | test_partners_negative | TC-NEG-006 start\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_001_login_page_renders[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_001_login_page_renders[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_001_login_page_renders[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:49 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:49 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_002_login_succeeds_and_redirects[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_002_login_succeeds_and_redirects[chromium]&#34;, &#34;duration&#34;: &#34;00:00:03&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_002_login_succeeds_and_redirects[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:03&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:52 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:52 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_003_partners_page_loads[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_003_partners_page_loads[chromium]&#34;, &#34;duration&#34;: &#34;00:00:01&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_003_partners_page_loads[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:01&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:55 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:55 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_004_create_partner_button_visible[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_004_create_partner_button_visible[chromium]&#34;, &#34;duration&#34;: &#34;20 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_004_create_partner_button_visible[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;20 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_005_create_form_opens[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_005_create_form_opens[chromium]&#34;, &#34;duration&#34;: &#34;148 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_005_create_form_opens[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;148 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens\n\n&#34;}], &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_006_logout_redirects_to_login[chromium]&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_006_logout_redirects_to_login[chromium]&#34;, &#34;duration&#34;: &#34;00:00:04&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;tests/ui/test_smoke_production.py::TestSmokeProduction::test_smoke_006_logout_redirects_to_login[chromium]&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:04&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;----------------------------- Captured stdout call -----------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login\n\n------------------------------ Captured log call -------------------------------\n2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login\n\n&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;report.html&#34;}"></div>
+    <script>
+      (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
+const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')
+
+class DataManager {
+    setManager(data) {
+        const collapsedCategories = [...getCollapsedCategory(data.renderCollapsed)]
+        const collapsedIds = []
+        const tests = Object.values(data.tests).flat().map((test, index) => {
+            const collapsed = collapsedCategories.includes(test.result.toLowerCase())
+            const id = `test_${index}`
+            if (collapsed) {
+                collapsedIds.push(id)
+            }
+            return {
+                ...test,
+                id,
+                collapsed,
+            }
+        })
+        const dataBlob = { ...data, tests }
+        this.data = { ...dataBlob }
+        this.renderData = { ...dataBlob }
+        setCollapsedIds(collapsedIds)
+    }
+
+    get allData() {
+        return { ...this.data }
+    }
+
+    resetRender() {
+        this.renderData = { ...this.data }
+    }
+
+    setRender(data) {
+        this.renderData.tests = [...data]
+    }
+
+    toggleCollapsedItem(id) {
+        this.renderData.tests = this.renderData.tests.map((test) =>
+            test.id === id ? { ...test, collapsed: !test.collapsed } : test,
+        )
+    }
+
+    set allCollapsed(collapsed) {
+        this.renderData = { ...this.renderData, tests: [...this.renderData.tests.map((test) => (
+            { ...test, collapsed }
+        ))] }
+    }
+
+    get testSubset() {
+        return [...this.renderData.tests]
+    }
+
+    get environment() {
+        return this.renderData.environment
+    }
+
+    get initialSort() {
+        return this.data.initialSort
+    }
+}
+
+module.exports = {
+    manager: new DataManager(),
+}
+
+},{"./storage.js":8}],2:[function(require,module,exports){
+const mediaViewer = require('./mediaviewer.js')
+const templateEnvRow = document.getElementById('template_environment_row')
+const templateResult = document.getElementById('template_results-table__tbody')
+
+function htmlToElements(html) {
+    const temp = document.createElement('template')
+    temp.innerHTML = html
+    return temp.content.childNodes
+}
+
+const find = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return elem.querySelector(selector)
+}
+
+const findAll = (selector, elem) => {
+    if (!elem) {
+        elem = document
+    }
+    return [...elem.querySelectorAll(selector)]
+}
+
+const dom = {
+    getStaticRow: (key, value) => {
+        const envRow = templateEnvRow.content.cloneNode(true)
+        const isObj = typeof value === 'object' && value !== null
+        const values = isObj ? Object.keys(value).map((k) => `${k}: ${value[k]}`) : null
+
+        const valuesElement = htmlToElements(
+            values ? `<ul>${values.map((val) => `<li>${val}</li>`).join('')}<ul>` : `<div>${value}</div>`)[0]
+        const td = findAll('td', envRow)
+        td[0].textContent = key
+        td[1].appendChild(valuesElement)
+
+        return envRow
+    },
+    getResultTBody: ({ testId, id, log, extras, resultsTableRow, tableHtml, result, collapsed }) => {
+        const resultBody = templateResult.content.cloneNode(true)
+        resultBody.querySelector('tbody').classList.add(result.toLowerCase())
+        resultBody.querySelector('tbody').id = testId
+        resultBody.querySelector('.collapsible').dataset.id = id
+
+        resultsTableRow.forEach((html) => {
+            const t = document.createElement('template')
+            t.innerHTML = html
+            resultBody.querySelector('.collapsible').appendChild(t.content)
+        })
+
+        if (log) {
+            // Wrap lines starting with "E" with span.error to color those lines red
+            const wrappedLog = log.replace(/^E.*$/gm, (match) => `<span class="error">${match}</span>`)
+            resultBody.querySelector('.log').innerHTML = wrappedLog
+        } else {
+            resultBody.querySelector('.log').remove()
+        }
+
+        if (collapsed) {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.add('collapsed')
+            resultBody.querySelector('.extras-row').classList.add('hidden')
+        } else {
+            resultBody.querySelector('.collapsible > .col-result')?.classList.remove('collapsed')
+        }
+
+        const media = []
+        extras?.forEach(({ name, format_type, content }) => {
+            if (['image', 'video'].includes(format_type)) {
+                media.push({ path: content, name, format_type })
+            }
+
+            if (format_type === 'html') {
+                resultBody.querySelector('.extraHTML').insertAdjacentHTML('beforeend', `<div>${content}</div>`)
+            }
+        })
+        mediaViewer.setup(resultBody, media)
+
+        // Add custom html from the pytest_html_results_table_html hook
+        tableHtml?.forEach((item) => {
+            resultBody.querySelector('td[class="extra"]').insertAdjacentHTML('beforeend', item)
+        })
+
+        return resultBody
+    },
+}
+
+module.exports = {
+    dom,
+    htmlToElements,
+    find,
+    findAll,
+}
+
+},{"./mediaviewer.js":6}],3:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const storageModule = require('./storage.js')
+
+const getFilteredSubSet = (filter) =>
+    manager.allData.tests.filter(({ result }) => filter.includes(result.toLowerCase()))
+
+const doInitFilter = () => {
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+}
+
+const doFilter = (type, show) => {
+    if (show) {
+        storageModule.showCategory(type)
+    } else {
+        storageModule.hideCategory(type)
+    }
+
+    const currentFilter = storageModule.getVisible()
+    const filteredSubset = getFilteredSubSet(currentFilter)
+    manager.setRender(filteredSubset)
+
+    const sortColumn = storageModule.getSort()
+    doSort(sortColumn, true)
+}
+
+module.exports = {
+    doFilter,
+    doInitFilter,
+}
+
+},{"./datamanager.js":1,"./sort.js":7,"./storage.js":8}],4:[function(require,module,exports){
+const { redraw, bindEvents, renderStatic } = require('./main.js')
+const { doInitFilter } = require('./filter.js')
+const { doInitSort } = require('./sort.js')
+const { manager } = require('./datamanager.js')
+const data = JSON.parse(document.getElementById('data-container').dataset.jsonblob)
+
+function init() {
+    manager.setManager(data)
+    doInitFilter()
+    doInitSort()
+    renderStatic()
+    redraw()
+    bindEvents()
+}
+
+init()
+
+},{"./datamanager.js":1,"./filter.js":3,"./main.js":5,"./sort.js":7}],5:[function(require,module,exports){
+const { dom, find, findAll } = require('./dom.js')
+const { manager } = require('./datamanager.js')
+const { doSort } = require('./sort.js')
+const { doFilter } = require('./filter.js')
+const {
+    getVisible,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    getSortDirection,
+    possibleFilters,
+} = require('./storage.js')
+
+const removeChildren = (node) => {
+    while (node.firstChild) {
+        node.removeChild(node.firstChild)
+    }
+}
+
+const renderStatic = () => {
+    const renderEnvironmentTable = () => {
+        const environment = manager.environment
+        const rows = Object.keys(environment).map((key) => dom.getStaticRow(key, environment[key]))
+        const table = document.getElementById('environment')
+        removeChildren(table)
+        rows.forEach((row) => table.appendChild(row))
+    }
+    renderEnvironmentTable()
+}
+
+const addItemToggleListener = (elem) => {
+    elem.addEventListener('click', ({ target }) => {
+        const id = target.parentElement.dataset.id
+        manager.toggleCollapsedItem(id)
+
+        const collapsedIds = getCollapsedIds()
+        if (collapsedIds.includes(id)) {
+            const updated = collapsedIds.filter((item) => item !== id)
+            setCollapsedIds(updated)
+        } else {
+            collapsedIds.push(id)
+            setCollapsedIds(collapsedIds)
+        }
+        redraw()
+    })
+}
+
+const renderContent = (tests) => {
+    const sortAttr = getSort(manager.initialSort)
+    const sortAsc = JSON.parse(getSortDirection())
+    const rows = tests.map(dom.getResultTBody)
+    const table = document.getElementById('results-table')
+    const tableHeader = document.getElementById('results-table-head')
+
+    const newTable = document.createElement('table')
+    newTable.id = 'results-table'
+
+    // remove all sorting classes and set the relevant
+    findAll('.sortable', tableHeader).forEach((elem) => elem.classList.remove('asc', 'desc'))
+    tableHeader.querySelector(`.sortable[data-column-type="${sortAttr}"]`)?.classList.add(sortAsc ? 'desc' : 'asc')
+    newTable.appendChild(tableHeader)
+
+    if (!rows.length) {
+        const emptyTable = document.getElementById('template_results-table__body--empty').content.cloneNode(true)
+        newTable.appendChild(emptyTable)
+    } else {
+        rows.forEach((row) => {
+            if (!!row) {
+                findAll('.collapsible td:not(.col-links', row).forEach(addItemToggleListener)
+                find('.logexpander', row).addEventListener('click',
+                    (evt) => evt.target.parentNode.classList.toggle('expanded'),
+                )
+                newTable.appendChild(row)
+            }
+        })
+    }
+
+    table.replaceWith(newTable)
+}
+
+const renderDerived = () => {
+    const currentFilter = getVisible()
+    possibleFilters.forEach((result) => {
+        const input = document.querySelector(`input[data-test-result="${result}"]`)
+        input.checked = currentFilter.includes(result)
+    })
+}
+
+const bindEvents = () => {
+    const filterColumn = (evt) => {
+        const { target: element } = evt
+        const { testResult } = element.dataset
+
+        doFilter(testResult, element.checked)
+        const collapsedIds = getCollapsedIds()
+        const updated = manager.renderData.tests.map((test) => {
+            return {
+                ...test,
+                collapsed: collapsedIds.includes(test.id),
+            }
+        })
+        manager.setRender(updated)
+        redraw()
+    }
+
+    const header = document.getElementById('environment-header')
+    header.addEventListener('click', () => {
+        const table = document.getElementById('environment')
+        table.classList.toggle('hidden')
+        header.classList.toggle('collapsed')
+    })
+
+    findAll('input[name="filter_checkbox"]').forEach((elem) => {
+        elem.addEventListener('click', filterColumn)
+    })
+
+    findAll('.sortable').forEach((elem) => {
+        elem.addEventListener('click', (evt) => {
+            const { target: element } = evt
+            const { columnType } = element.dataset
+            doSort(columnType)
+            redraw()
+        })
+    })
+
+    document.getElementById('show_all_details').addEventListener('click', () => {
+        manager.allCollapsed = false
+        setCollapsedIds([])
+        redraw()
+    })
+    document.getElementById('hide_all_details').addEventListener('click', () => {
+        manager.allCollapsed = true
+        const allIds = manager.renderData.tests.map((test) => test.id)
+        setCollapsedIds(allIds)
+        redraw()
+    })
+}
+
+const redraw = () => {
+    const { testSubset } = manager
+
+    renderContent(testSubset)
+    renderDerived()
+}
+
+module.exports = {
+    redraw,
+    bindEvents,
+    renderStatic,
+}
+
+},{"./datamanager.js":1,"./dom.js":2,"./filter.js":3,"./sort.js":7,"./storage.js":8}],6:[function(require,module,exports){
+class MediaViewer {
+    constructor(assets) {
+        this.assets = assets
+        this.index = 0
+    }
+
+    nextActive() {
+        this.index = this.index === this.assets.length - 1 ? 0 : this.index + 1
+        return [this.activeFile, this.index]
+    }
+
+    prevActive() {
+        this.index = this.index === 0 ? this.assets.length - 1 : this.index -1
+        return [this.activeFile, this.index]
+    }
+
+    get currentIndex() {
+        return this.index
+    }
+
+    get activeFile() {
+        return this.assets[this.index]
+    }
+}
+
+
+const setup = (resultBody, assets) => {
+    if (!assets.length) {
+        resultBody.querySelector('.media').classList.add('hidden')
+        return
+    }
+
+    const mediaViewer = new MediaViewer(assets)
+    const container = resultBody.querySelector('.media-container')
+    const leftArrow = resultBody.querySelector('.media-container__nav--left')
+    const rightArrow = resultBody.querySelector('.media-container__nav--right')
+    const mediaName = resultBody.querySelector('.media__name')
+    const counter = resultBody.querySelector('.media__counter')
+    const imageEl = resultBody.querySelector('img')
+    const sourceEl = resultBody.querySelector('source')
+    const videoEl = resultBody.querySelector('video')
+
+    const setImg = (media, index) => {
+        if (media?.format_type === 'image') {
+            imageEl.src = media.path
+
+            imageEl.classList.remove('hidden')
+            videoEl.classList.add('hidden')
+        } else if (media?.format_type === 'video') {
+            sourceEl.src = media.path
+
+            videoEl.classList.remove('hidden')
+            imageEl.classList.add('hidden')
+        }
+
+        mediaName.innerText = media?.name
+        counter.innerText = `${index + 1} / ${assets.length}`
+    }
+    setImg(mediaViewer.activeFile, mediaViewer.currentIndex)
+
+    const moveLeft = () => {
+        const [media, index] = mediaViewer.prevActive()
+        setImg(media, index)
+    }
+    const doRight = () => {
+        const [media, index] = mediaViewer.nextActive()
+        setImg(media, index)
+    }
+    const openImg = () => {
+        window.open(mediaViewer.activeFile.path, '_blank')
+    }
+    if (assets.length === 1) {
+        container.classList.add('media-container--fullscreen')
+    } else {
+        leftArrow.addEventListener('click', moveLeft)
+        rightArrow.addEventListener('click', doRight)
+    }
+    imageEl.addEventListener('click', openImg)
+}
+
+module.exports = {
+    setup,
+}
+
+},{}],7:[function(require,module,exports){
+const { manager } = require('./datamanager.js')
+const storageModule = require('./storage.js')
+
+const genericSort = (list, key, ascending, customOrder) => {
+    let sorted
+    if (customOrder) {
+        sorted = list.sort((a, b) => {
+            const aValue = a.result.toLowerCase()
+            const bValue = b.result.toLowerCase()
+
+            const aIndex = customOrder.findIndex((item) => item.toLowerCase() === aValue)
+            const bIndex = customOrder.findIndex((item) => item.toLowerCase() === bValue)
+
+            // Compare the indices to determine the sort order
+            return aIndex - bIndex
+        })
+    } else {
+        sorted = list.sort((a, b) => a[key] === b[key] ? 0 : a[key] > b[key] ? 1 : -1)
+    }
+
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const durationSort = (list, ascending) => {
+    const parseDuration = (duration) => {
+        if (duration.includes(':')) {
+            // If it's in the format "HH:mm:ss"
+            const [hours, minutes, seconds] = duration.split(':').map(Number)
+            return (hours * 3600 + minutes * 60 + seconds) * 1000
+        } else {
+            // If it's in the format "nnn ms"
+            return parseInt(duration)
+        }
+    }
+    const sorted = list.sort((a, b) => parseDuration(a['duration']) - parseDuration(b['duration']))
+    if (ascending) {
+        sorted.reverse()
+    }
+    return sorted
+}
+
+const doInitSort = () => {
+    const type = storageModule.getSort(manager.initialSort)
+    const ascending = storageModule.getSortDirection()
+    const list = manager.testSubset
+    const initialOrder = ['Error', 'Failed', 'Rerun', 'XFailed', 'XPassed', 'Skipped', 'Passed']
+
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    if (type?.toLowerCase() === 'original') {
+        manager.setRender(list)
+    } else {
+        let sortedList
+        switch (type) {
+        case 'duration':
+            sortedList = durationSort(list, ascending)
+            break
+        case 'result':
+            sortedList = genericSort(list, type, ascending, initialOrder)
+            break
+        default:
+            sortedList = genericSort(list, type, ascending)
+            break
+        }
+        manager.setRender(sortedList)
+    }
+}
+
+const doSort = (type, skipDirection) => {
+    const newSortType = storageModule.getSort(manager.initialSort) !== type
+    const currentAsc = storageModule.getSortDirection()
+    let ascending
+    if (skipDirection) {
+        ascending = currentAsc
+    } else {
+        ascending = newSortType ? false : !currentAsc
+    }
+    storageModule.setSort(type)
+    storageModule.setSortDirection(ascending)
+
+    const list = manager.testSubset
+    const sortedList = type === 'duration' ? durationSort(list, ascending) : genericSort(list, type, ascending)
+    manager.setRender(sortedList)
+}
+
+module.exports = {
+    doInitSort,
+    doSort,
+}
+
+},{"./datamanager.js":1,"./storage.js":8}],8:[function(require,module,exports){
+const possibleFilters = [
+    'passed',
+    'skipped',
+    'failed',
+    'error',
+    'xfailed',
+    'xpassed',
+    'rerun',
+]
+
+const getVisible = () => {
+    const url = new URL(window.location.href)
+    const settings = new URLSearchParams(url.search).get('visible')
+    const lower = (item) => {
+        const lowerItem = item.toLowerCase()
+        if (possibleFilters.includes(lowerItem)) {
+            return lowerItem
+        }
+        return null
+    }
+    return settings === null ?
+        possibleFilters :
+        [...new Set(settings?.split(',').map(lower).filter((item) => item))]
+}
+
+const hideCategory = (categoryToHide) => {
+    const url = new URL(window.location.href)
+    const visibleParams = new URLSearchParams(url.search).get('visible')
+    const currentVisible = visibleParams ? visibleParams.split(',') : [...possibleFilters]
+    const settings = [...new Set(currentVisible)].filter((f) => f !== categoryToHide).join(',')
+
+    url.searchParams.set('visible', settings)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const showCategory = (categoryToShow) => {
+    if (typeof window === 'undefined') {
+        return
+    }
+    const url = new URL(window.location.href)
+    const currentVisible = new URLSearchParams(url.search).get('visible')?.split(',').filter(Boolean) ||
+        [...possibleFilters]
+    const settings = [...new Set([categoryToShow, ...currentVisible])]
+    const noFilter = possibleFilters.length === settings.length || !settings.length
+
+    noFilter ? url.searchParams.delete('visible') : url.searchParams.set('visible', settings.join(','))
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getSort = (initialSort) => {
+    const url = new URL(window.location.href)
+    let sort = new URLSearchParams(url.search).get('sort')
+    if (!sort) {
+        sort = initialSort || 'result'
+    }
+    return sort
+}
+
+const setSort = (type) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('sort', type)
+    window.history.pushState({}, null, unescape(url.href))
+}
+
+const getCollapsedCategory = (renderCollapsed) => {
+    let categories
+    if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href)
+        const collapsedItems = new URLSearchParams(url.search).get('collapsed')
+        switch (true) {
+        case !renderCollapsed && collapsedItems === null:
+            categories = ['passed']
+            break
+        case collapsedItems?.length === 0 || /^["']{2}$/.test(collapsedItems):
+            categories = []
+            break
+        case /^all$/.test(collapsedItems) || collapsedItems === null && /^all$/.test(renderCollapsed):
+            categories = [...possibleFilters]
+            break
+        default:
+            categories = collapsedItems?.split(',').map((item) => item.toLowerCase()) || renderCollapsed
+            break
+        }
+    } else {
+        categories = []
+    }
+    return categories
+}
+
+const getSortDirection = () => JSON.parse(sessionStorage.getItem('sortAsc')) || false
+const setSortDirection = (ascending) => sessionStorage.setItem('sortAsc', ascending)
+
+const getCollapsedIds = () => JSON.parse(sessionStorage.getItem('collapsedIds')) || []
+const setCollapsedIds = (list) => sessionStorage.setItem('collapsedIds', JSON.stringify(list))
+
+module.exports = {
+    getVisible,
+    hideCategory,
+    showCategory,
+    getCollapsedIds,
+    setCollapsedIds,
+    getSort,
+    setSort,
+    getSortDirection,
+    setSortDirection,
+    getCollapsedCategory,
+    possibleFilters,
+}
+
+},{}]},{},[4]);
+    </script>
+  </footer>
+  </body>
+</html>

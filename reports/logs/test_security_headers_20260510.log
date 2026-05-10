@@ -1,0 +1,116 @@
+2026-05-10T08:23:35 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T08:23:40 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T08:23:40 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T08:23:42 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T08:23:43 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T08:23:44 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T08:23:45 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T08:23:45 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T08:23:46 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T08:23:47 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T08:23:51 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T08:23:55 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T08:23:58 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:23:59 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:23:59 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:23:59 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T08:34:58 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:34:58 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:34:58 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:34:58 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T08:36:05 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T08:36:10 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T08:36:10 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T08:36:12 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T08:36:13 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T08:36:14 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T08:36:14 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T08:36:15 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T08:36:15 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T08:36:16 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T08:36:19 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T08:36:23 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T08:36:26 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:36:26 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:36:26 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:36:26 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T08:38:26 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T08:38:30 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T08:38:31 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T08:38:33 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T08:38:34 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T08:38:34 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T08:38:35 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T08:38:36 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T08:38:36 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T08:38:37 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T08:38:40 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T08:38:43 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T08:38:46 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:38:46 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:38:46 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:38:46 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T08:42:06 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T08:42:09 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T08:42:09 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T08:42:12 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T08:42:13 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T08:42:13 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T08:42:14 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T08:42:14 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T08:42:15 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T08:42:16 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T08:42:19 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T08:42:22 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T08:42:26 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:42:26 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:42:26 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:42:26 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T08:52:06 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T08:52:10 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T08:52:10 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T08:52:13 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T08:52:13 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T08:52:14 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T08:52:15 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T08:52:15 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T08:52:16 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T08:52:16 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T08:52:20 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T08:52:23 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T08:52:26 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T08:52:26 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T08:52:26 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T08:52:26 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T09:03:35 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T09:03:38 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T09:03:38 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T09:03:41 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T09:03:42 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T09:03:42 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T09:03:43 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T09:03:44 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T09:03:44 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T09:03:45 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T09:03:48 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T09:03:51 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T09:03:54 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T09:03:54 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T09:03:54 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T09:03:54 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility
+2026-05-10T09:14:39 | INFO     | test_security_headers | TC-SEC-HDR-001: unauthenticated access to /partners
+2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-002: invalid bearer token
+2026-05-10T09:14:42 | INFO     | test_security_headers | TC-SEC-HDR-003: brute-force protection check (6 attempts)
+2026-05-10T09:14:44 | DEBUG    | test_security_headers | Brute-force attempt 1
+2026-05-10T09:14:45 | DEBUG    | test_security_headers | Brute-force attempt 2
+2026-05-10T09:14:46 | DEBUG    | test_security_headers | Brute-force attempt 3
+2026-05-10T09:14:46 | DEBUG    | test_security_headers | Brute-force attempt 4
+2026-05-10T09:14:47 | DEBUG    | test_security_headers | Brute-force attempt 5
+2026-05-10T09:14:47 | DEBUG    | test_security_headers | Brute-force attempt 6
+2026-05-10T09:14:48 | INFO     | test_security_headers | TC-SEC-HDR-004: X-Frame-Options on /login
+2026-05-10T09:14:51 | INFO     | test_security_headers | TC-SEC-HDR-005: HSTS header check
+2026-05-10T09:14:55 | INFO     | test_security_headers | TC-SEC-HDR-006: X-Content-Type-Options check
+2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-001: HttpOnly flag
+2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-002: Secure flag
+2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-003: SameSite attribute
+2026-05-10T09:14:58 | INFO     | test_security_headers | TC-SEC-COOKIE-004: JS inaccessibility

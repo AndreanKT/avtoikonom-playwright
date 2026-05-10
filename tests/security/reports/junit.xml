@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="1" tests="24" time="87.453" timestamp="2026-05-09T23:15:33.523515+03:00" hostname="Andrean"><testcase classname="tests.security.test_security_api.TestSQLInjectionAPI" name="test_sec_api_001_sql_union_in_name_payload[chromium]" time="4.639" /><testcase classname="tests.security.test_security_api.TestSQLInjectionAPI" name="test_sec_api_002_sql_stacked_queries_in_name[chromium]" time="0.052" /><testcase classname="tests.security.test_security_api.TestSQLInjectionAPI" name="test_sec_api_003_sql_injection_in_phone_field[chromium]" time="0.050" /><testcase classname="tests.security.test_security_api.TestAuthBypass" name="test_sec_api_004_no_credentials_returns_401[chromium]" time="0.061" /><testcase classname="tests.security.test_security_api.TestAuthBypass" name="test_sec_api_005_forged_bearer_token_rejected[chromium]" time="0.061" /><testcase classname="tests.security.test_security_api.TestAuthBypass" name="test_sec_api_006_empty_bearer_token_rejected[chromium]" time="0.066" /><testcase classname="tests.security.test_security_api.TestMassAssignment" name="test_sec_api_007_privileged_fields_not_reflected[chromium]" time="0.068" /><testcase classname="tests.security.test_security_api.TestMassAssignment" name="test_sec_api_008_client_supplied_id_ignored[chromium]" time="0.053" /><testcase classname="tests.security.test_security_headers.TestBrokenAuth" name="test_sec_hdr_001_unauthenticated_access_redirects_to_login[chromium]" time="4.670" /><testcase classname="tests.security.test_security_headers.TestBrokenAuth" name="test_sec_hdr_002_invalid_bearer_token_rejected[chromium]" time="0.061" /><testcase classname="tests.security.test_security_headers.TestBrokenAuth" name="test_sec_hdr_003_brute_force_lockout_after_repeated_failures[chromium]" time="6.239"><failure message="AssertionError: No brute-force protection detected after 6 failed logins. Last POST status: 400&#10;assert (False or False)">test_security_headers.py:109: in test_sec_hdr_003_brute_force_lockout_after_repeated_failures
+    assert rate_limited or captcha_visible, (
+E   AssertionError: No brute-force protection detected after 6 failed logins. Last POST status: 400
+E   assert (False or False)</failure></testcase><testcase classname="tests.security.test_security_headers.TestSecurityHeaders" name="test_sec_hdr_004_x_frame_options_on_login[chromium]" time="3.111"><failure message="AssertionError: Clickjacking protection missing on /login. X-Frame-Options='', CSP snippet=''&#10;assert False">test_security_headers.py:128: in test_sec_hdr_004_x_frame_options_on_login
+    assert has_protection, (
+E   AssertionError: Clickjacking protection missing on /login. X-Frame-Options='', CSP snippet=''
+E   assert False</failure></testcase><testcase classname="tests.security.test_security_headers.TestSecurityHeaders" name="test_sec_hdr_005_hsts_header_present[chromium]" time="3.102"><failure message="AssertionError: Strict-Transport-Security header missing on /login response&#10;assert ''">test_security_headers.py:139: in test_sec_hdr_005_hsts_header_present
+    assert hsts, (
+E   AssertionError: Strict-Transport-Security header missing on /login response
+E   assert ''</failure></testcase><testcase classname="tests.security.test_security_headers.TestSecurityHeaders" name="test_sec_hdr_006_x_content_type_options_nosniff[chromium]" time="3.188"><failure message="AssertionError: Expected X-Content-Type-Options: nosniff, got: ''&#10;assert '' == 'nosniff'&#10;  &#10;  - nosniff">test_security_headers.py:152: in test_sec_hdr_006_x_content_type_options_nosniff
+    assert xcto.lower() == "nosniff", (
+E   AssertionError: Expected X-Content-Type-Options: nosniff, got: ''
+E   assert '' == 'nosniff'
+E     
+E     - nosniff</failure></testcase><testcase classname="tests.security.test_security_headers.TestSessionCookies" name="test_sec_cookie_001_session_cookie_has_httponly[chromium]" time="0.005"><failure message="AssertionError: Cookie '__stripe_sid' lacks HttpOnly — accessible via JavaScript&#10;assert False&#10; +  where False = &lt;built-in method get of dict object at 0x00000218BF3CF500&gt;('httpOnly')&#10; +    where &lt;built-in method get of dict object at 0x00000218BF3CF500&gt; = {'name': '__stripe_sid', 'value': '973f06c0-9a21-4d0f-9f32-637bad5862d8eaf4d4', 'domain': '.dev.admin.avtoikonom.com', 'path': '/', 'expires': 1778359542, 'httpOnly': False, 'secure': True, 'sameSite': 'Strict'}.get">test_security_headers.py:173: in test_sec_cookie_001_session_cookie_has_httponly
+    assert cookie.get("httpOnly"), (
+E   AssertionError: Cookie '__stripe_sid' lacks HttpOnly — accessible via JavaScript
+E   assert False
+E    +  where False = &lt;built-in method get of dict object at 0x00000218BF3CF500&gt;('httpOnly')
+E    +    where &lt;built-in method get of dict object at 0x00000218BF3CF500&gt; = {'name': '__stripe_sid', 'value': '973f06c0-9a21-4d0f-9f32-637bad5862d8eaf4d4', 'domain': '.dev.admin.avtoikonom.com', 'path': '/', 'expires': 1778359542, 'httpOnly': False, 'secure': True, 'sameSite': 'Strict'}.get</failure></testcase><testcase classname="tests.security.test_security_headers.TestSessionCookies" name="test_sec_cookie_002_session_cookie_has_secure_flag[chromium]" time="0.005" /><testcase classname="tests.security.test_security_headers.TestSessionCookies" name="test_sec_cookie_003_session_cookie_has_samesite[chromium]" time="0.005" /><testcase classname="tests.security.test_security_headers.TestSessionCookies" name="test_sec_cookie_004_httponly_cookies_not_in_js[chromium]" time="0.006"><skipped type="pytest.skip" message="No HttpOnly cookies found — cannot verify JS inaccessibility">C:\Users\andre\PycharmProjects\avtoikonom\tests\security\test_security_headers.py:213: No HttpOnly cookies found — cannot verify JS inaccessibility</skipped></testcase><testcase classname="tests.security.test_security_ui.TestXSSPrevention" name="test_sec_ui_001_xss_script_tag_not_executed[chromium]" time="3.747" /><testcase classname="tests.security.test_security_ui.TestXSSPrevention" name="test_sec_ui_002_xss_img_onerror_not_executed[chromium]" time="17.352"><failure message="playwright._impl._errors.TimeoutError: Locator.fill: Timeout 15000ms exceeded.&#10;Call log:&#10;  - waiting for get_by_role(&quot;textbox&quot;, name=&quot;Напиши описание&quot;)">test_security_ui.py:84: in test_sec_ui_002_xss_img_onerror_not_executed
+    .fill_description(_XSS_IMG)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\pages\partners_page.py:145: in fill_description
+    self.description_input.fill(description)
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\sync_api\_generated.py:15983: in fill
+    self._sync(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_locator.py:215: in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_frame.py:607: in fill
+    await self._fill(**locals_to_params(locals()))
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_frame.py:619: in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.fill: Timeout 15000ms exceeded.
+E   Call log:
+E     - waiting for get_by_role("textbox", name="Напиши описание")</failure></testcase><testcase classname="tests.security.test_security_ui.TestSQLInjectionUI" name="test_sec_ui_003_sql_drop_table_in_name[chromium]" time="15.021"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;div&quot;).filter(has_text=re.compile(r&quot;^Партньори$|^Partners$&quot;)).first&#10;    - locator resolved to &lt;div class=&quot;t7Dnd&quot;&gt;…&lt;/div&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;    - retrying click action&#10;    - waiting 20ms&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;    - retrying click action&#10;      - waiting 100ms&#10;    29 × waiting for element to be visible, enabled and stable&#10;       - element is visible, enabled and stable&#10;       - scrolling into view if needed&#10;       - done scrolling&#10;       - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;     - retrying click action&#10;       - waiting 500ms">test_security_ui.py:108: in test_sec_ui_003_sql_drop_table_in_name
+    .open_via_sidebar()
+     ^^^^^^^^^^^^^^^^^^
+..\..\pages\partners_page.py:89: in open_via_sidebar
+    self.nav_link.first.click()
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\sync_api\_generated.py:15631: in click
+    self._sync(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_locator.py:162: in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_frame.py:566: in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.
+E   Call log:
+E     - waiting for locator("div").filter(has_text=re.compile(r"^Партньори$|^Partners$")).first
+E       - locator resolved to &lt;div class="t7Dnd"&gt;…&lt;/div&gt;
+E     - attempting click action
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is visible, enabled and stable
+E         - scrolling into view if needed
+E         - done scrolling
+E         - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E       - retrying click action
+E       - waiting 20ms
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is visible, enabled and stable
+E         - scrolling into view if needed
+E         - done scrolling
+E         - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E       - retrying click action
+E         - waiting 100ms
+E       29 × waiting for element to be visible, enabled and stable
+E          - element is visible, enabled and stable
+E          - scrolling into view if needed
+E          - done scrolling
+E          - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E        - retrying click action
+E          - waiting 500ms</failure></testcase><testcase classname="tests.security.test_security_ui.TestSQLInjectionUI" name="test_sec_ui_004_sql_union_in_name[chromium]" time="15.018"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;div&quot;).filter(has_text=re.compile(r&quot;^Партньори$|^Partners$&quot;)).first&#10;    - locator resolved to &lt;div class=&quot;t7Dnd&quot;&gt;…&lt;/div&gt;&#10;  - attempting click action&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;    - retrying click action&#10;    - waiting 20ms&#10;    2 × waiting for element to be visible, enabled and stable&#10;      - element is visible, enabled and stable&#10;      - scrolling into view if needed&#10;      - done scrolling&#10;      - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;    - retrying click action&#10;      - waiting 100ms&#10;    29 × waiting for element to be visible, enabled and stable&#10;       - element is visible, enabled and stable&#10;       - scrolling into view if needed&#10;       - done scrolling&#10;       - &lt;div tabindex=&quot;-1&quot; class=&quot;ant-modal-wrap&quot;&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events&#10;     - retrying click action&#10;       - waiting 500ms">test_security_ui.py:130: in test_sec_ui_004_sql_union_in_name
+    .open_via_sidebar()
+     ^^^^^^^^^^^^^^^^^^
+..\..\pages\partners_page.py:89: in open_via_sidebar
+    self.nav_link.first.click()
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\sync_api\_generated.py:15631: in click
+    self._sync(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_locator.py:162: in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_frame.py:566: in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:69: in send
+    return await self._connection.wrap_api_call(
+..\..\..\..\AppData\Roaming\Python\Python312\site-packages\playwright\_impl\_connection.py:559: in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 15000ms exceeded.
+E   Call log:
+E     - waiting for locator("div").filter(has_text=re.compile(r"^Партньори$|^Partners$")).first
+E       - locator resolved to &lt;div class="t7Dnd"&gt;…&lt;/div&gt;
+E     - attempting click action
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is visible, enabled and stable
+E         - scrolling into view if needed
+E         - done scrolling
+E         - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E       - retrying click action
+E       - waiting 20ms
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is visible, enabled and stable
+E         - scrolling into view if needed
+E         - done scrolling
+E         - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E       - retrying click action
+E         - waiting 100ms
+E       29 × waiting for element to be visible, enabled and stable
+E          - element is visible, enabled and stable
+E          - scrolling into view if needed
+E          - done scrolling
+E          - &lt;div tabindex="-1" class="ant-modal-wrap"&gt;…&lt;/div&gt; from &lt;div&gt;…&lt;/div&gt; subtree intercepts pointer events
+E        - retrying click action
+E          - waiting 500ms</failure></testcase><testcase classname="tests.security.test_security_ui.TestIDOR" name="test_sec_ui_005_idor_direct_partner_id_0[chromium]" time="2.652" /><testcase classname="tests.security.test_security_ui.TestIDOR" name="test_sec_ui_006_clickjacking_x_frame_options_present[chromium]" time="5.072"><failure message="AssertionError: No clickjacking protection found. X-Frame-Options='', CSP=''&#10;assert False">test_security_ui.py:176: in test_sec_ui_006_clickjacking_x_frame_options_present
+    assert has_protection, (
+E   AssertionError: No clickjacking protection found. X-Frame-Options='', CSP=''
+E   assert False</failure></testcase></testsuite></testsuites>

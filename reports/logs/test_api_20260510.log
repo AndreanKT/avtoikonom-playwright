@@ -1,0 +1,32 @@
+2026-05-10T08:41:54 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)
+2026-05-10T08:41:55 | INFO     | test_api | Response time: 78ms
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-004: SQL injection in partner create payload
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-005: malformed JSON payload
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)
+2026-05-10T08:41:55 | INFO     | test_api | TC-API-007: expired session handling
+2026-05-10T08:51:55 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)
+2026-05-10T08:51:56 | INFO     | test_api | Response time: 109ms
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-004: SQL injection in partner create payload
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-005: malformed JSON payload
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)
+2026-05-10T08:51:56 | INFO     | test_api | TC-API-007: expired session handling
+2026-05-10T09:03:05 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation
+2026-05-10T09:03:05 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation
+2026-05-10T09:03:06 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)
+2026-05-10T09:03:06 | INFO     | test_api | Response time: 94ms
+2026-05-10T09:03:06 | INFO     | test_api | TC-API-004: SQL injection in partner create payload
+2026-05-10T09:03:06 | INFO     | test_api | TC-API-005: malformed JSON payload
+2026-05-10T09:03:06 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)
+2026-05-10T09:03:06 | INFO     | test_api | TC-API-007: expired session handling
+2026-05-10T09:14:23 | INFO     | test_api | TC-API-001: GET /admin/partner/0/10 schema validation
+2026-05-10T09:14:23 | INFO     | test_api | TC-API-002: GET /admin/partner/{uuid} schema validation
+2026-05-10T09:14:23 | INFO     | test_api | TC-API-003: response time check (threshold=3000ms)
+2026-05-10T09:14:23 | INFO     | test_api | Response time: 109ms
+2026-05-10T09:14:23 | INFO     | test_api | TC-API-004: SQL injection in partner create payload
+2026-05-10T09:14:24 | INFO     | test_api | TC-API-005: malformed JSON payload
+2026-05-10T09:14:24 | INFO     | test_api | TC-API-006: invalid partner UUID (non-existent)
+2026-05-10T09:14:24 | INFO     | test_api | TC-API-007: expired session handling

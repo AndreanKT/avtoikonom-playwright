@@ -1,0 +1,24 @@
+2026-05-10T08:47:38 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders
+2026-05-10T08:47:41 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds
+2026-05-10T08:47:44 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads
+2026-05-10T08:47:46 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible
+2026-05-10T08:47:46 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens
+2026-05-10T08:47:46 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login
+2026-05-10T08:57:37 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders
+2026-05-10T08:57:40 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds
+2026-05-10T08:57:43 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads
+2026-05-10T08:57:45 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible
+2026-05-10T08:57:45 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens
+2026-05-10T08:57:45 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login
+2026-05-10T09:08:46 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders
+2026-05-10T09:08:49 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds
+2026-05-10T09:08:52 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads
+2026-05-10T09:08:53 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible
+2026-05-10T09:08:53 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens
+2026-05-10T09:08:53 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login
+2026-05-10T09:16:49 | INFO     | test_smoke_production | TC-SMOKE-001: login page renders
+2026-05-10T09:16:52 | INFO     | test_smoke_production | TC-SMOKE-002: login succeeds
+2026-05-10T09:16:55 | INFO     | test_smoke_production | TC-SMOKE-003: /partners page loads
+2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-004: create partner button visible
+2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-005: create form opens
+2026-05-10T09:16:56 | INFO     | test_smoke_production | TC-SMOKE-006: logout redirects to login

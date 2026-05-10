@@ -1,0 +1,95 @@
+2026-05-09T19:21:44 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-192144-xtlzqu' via UI
+2026-05-09T19:22:01 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-192201-b2hrw9' via UI
+2026-05-09T19:22:18 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-192218-mwt5qk' via UI
+2026-05-09T19:22:34 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:22:36 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:22:38 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:22:38 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T19:22:40 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:22:57 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:23:14 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:23:29 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:23:30 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:23:32 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:23:32 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:23:34 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:23:36 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:33:59 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-193359-mygiuq' via UI
+2026-05-09T19:34:16 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-193416-5dxdkr' via UI
+2026-05-09T19:34:33 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-193433-msh0id' via UI
+2026-05-09T19:34:48 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:34:50 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:34:52 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:34:53 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T19:34:54 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:35:11 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:35:28 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:35:43 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:35:45 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:35:46 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:35:47 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:35:49 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:35:50 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:45:24 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-194524-ug32t1' via UI
+2026-05-09T19:45:41 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-194541-an7zpr' via UI
+2026-05-09T19:45:58 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-194558-cfldnz' via UI
+2026-05-09T19:46:14 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:46:16 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:46:18 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T19:46:18 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T19:46:20 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:46:37 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:46:54 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T19:47:09 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:47:10 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:47:11 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T19:47:12 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:47:14 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T19:47:16 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:06:31 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-200631-h86cuj' via UI
+2026-05-09T20:06:47 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-200647-y2t3or' via UI
+2026-05-09T20:07:04 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-200704-vqllp9' via UI
+2026-05-09T20:07:20 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:07:22 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:07:24 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:07:24 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T20:07:26 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:07:43 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:07:59 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:08:15 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:08:16 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:08:17 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:08:18 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:08:20 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:08:21 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:52:13 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205213-zy0o2t' via UI
+2026-05-09T20:52:29 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205229-r8dkof' via UI
+2026-05-09T20:52:46 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205246-xuy0j5' via UI
+2026-05-09T20:53:02 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:53:04 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:53:06 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:53:06 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T20:53:08 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T20:53:10 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T20:53:12 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:53:29 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:53:46 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:54:01 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:54:02 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:54:03 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T20:54:04 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:54:06 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:54:07 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T20:58:30 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205830-4ysjps' via UI
+2026-05-09T20:58:46 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205846-7t7u3l' via UI
+2026-05-09T20:59:03 | INFO     | test_cross_api_ui | TC-CROSS-001: creating 'Cross UIâ†’API 20260509-205903-35p16o' via UI
+2026-05-09T20:59:19 | INFO     | test_cross_api_ui | TC-CROSS-002: comparing API total vs UI row count
+2026-05-09T20:59:20 | INFO     | test_cross_api_ui | API total=133, UI visible rows=11
+2026-05-09T20:59:20 | INFO     | test_cross_api_ui | TC-CROSS-003: verifying session consistency
+2026-05-09T20:59:22 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:59:38 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T20:59:55 | INFO     | test_cross_api_ui | TC-CROSS-004: empty-name rejected at UI and API
+2026-05-09T21:00:10 | INFO     | test_cross_api_ui | TC-CROSS-005: schema + perf combined check
+2026-05-09T21:00:11 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T21:00:14 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
+2026-05-09T21:00:17 | INFO     | test_cross_api_ui | TC-CROSS-006: API partner appears in UI table
